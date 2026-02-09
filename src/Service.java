@@ -50,7 +50,7 @@ class Service extends BaseService {
     public void addFavorite(Scanner scan, Connection connection) {
         System.out.print("즐겨찾기 할 번호를 입력하세요 : ");
         int idNumber = scan.nextInt();
-        scan.nextLine();
+        scan.nextLine(); // 공백 제거
 
         String updateQuery = "UPDATE list SET isFavorite=true WHERE id=?";
         try (PreparedStatement updatePst = connection.prepareStatement(updateQuery)) {
@@ -151,7 +151,7 @@ class Service extends BaseService {
     public void delete() {
         System.out.print("삭제할 번호를 입력하시오 : ");
         int number = scan.nextInt();
-        scan.nextLine();
+        scan.nextLine(); // 공백 제거
 
         String deleteQuery = "DELETE FROM list WHERE id=?";
         try (PreparedStatement deletePst = connection.prepareStatement(deleteQuery)) {

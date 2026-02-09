@@ -11,5 +11,6 @@ public abstract class BaseService {
     public BaseService(int user_id) throws SQLException, ClassNotFoundException {
         this.user_id = user_id;
     }
+
     abstract void printHeader(String title);
 }
